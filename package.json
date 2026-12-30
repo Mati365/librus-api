@@ -1,7 +1,7 @@
 {
   "name": "librus-api",
   "type": "module",
-  "version": "2.20.0",
+  "version": "3.0.0",
   "description": "Simple synergia.librus.pl site scraping API",
   "author": "Mateusz Bagiński, Krzysztof Rzymkowski",
   "license": "MIT",
