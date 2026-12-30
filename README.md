@@ -14,11 +14,12 @@ Nieoficjalny klient dziennika elektronicznego Librus Synergia dla Node.js. Loguj
 
 - [Szybki start](#szybki-start)
 - [Logowanie](#logowanie)
-- [Oceny i konto](#oceny-i-konto): `client.info`
-- [Plan lekcji i terminarz](#plan-lekcji-i-terminarz): `client.calendar`
-- [Wiadomości i ogłoszenia](#wiadomości-i-ogłoszenia): `client.inbox`
-- [Nieobecności](#nieobecności): `client.absence`
-- [Zadania domowe](#zadania-domowe): `client.homework`
+- [Metody](#metody)
+  - [Oceny i konto](#oceny-i-konto): `client.info`
+  - [Plan lekcji i terminarz](#plan-lekcji-i-terminarz): `client.calendar`
+  - [Wiadomości i ogłoszenia](#wiadomości-i-ogłoszenia): `client.inbox`
+  - [Nieobecności](#nieobecności): `client.absence`
+  - [Zadania domowe](#zadania-domowe): `client.homework`
 - [Błędy i brak danych](#błędy-i-brak-danych)
 - [Opcje](#opcje)
 - [TypeScript](#typescript)
@@ -61,11 +62,18 @@ await client.authorize('login', 'hasło')
 
 Sesja nie odnawia się sama. Gdy wygaśnie, wywołaj `authorize` ponownie.
 
-## Oceny i konto
+## Metody
 
-### `info.getGrades()`
+Kliknij opis metody, żeby zobaczyć przykład i wynik.
 
-Oceny ze wszystkich przedmiotów.
+### Oceny i konto
+
+#### `info.getGrades()`
+
+<details>
+<summary>Oceny ze wszystkich przedmiotów.</summary>
+
+<br />
 
 ```js
 await client.info.getGrades()
@@ -97,9 +105,16 @@ await client.info.getGrades()
 
 `semester[0]` to pierwszy okres, a `semester[1]` drugi. `semester[2]` i `semester[3]` to oceny z dalszych kolumn tabeli, zależnych od szkoły, np. klasyfikacyjne. Pola `tempAverage` i `average` obok `semester` dotyczą całego roku. Brak średniej to `NaN`.
 
-### `info.getGrade(id)`
+</details>
 
-Szczegóły oceny o `id` z `getGrades()`. Oceny punktowe pobiera `info.getPointGrade(id)`, a wynik ma te same pola.
+#### `info.getGrade(id)`
+
+<details>
+<summary>Szczegóły oceny o <code>id</code> z <code>getGrades()</code>.</summary>
+
+<br />
+
+Oceny punktowe pobiera `info.getPointGrade(id)`, a wynik ma te same pola.
 
 ```js
 await client.info.getGrade(101)
@@ -121,9 +136,14 @@ await client.info.getGrade(101)
 
 `inAverage` mówi, czy ocena liczy się do średniej, a `multiplier` to jej waga. Oba pola występują tylko przy niektórych ocenach.
 
-### `info.getAccountInfo()`
+</details>
 
-Dane ucznia i konta.
+#### `info.getAccountInfo()`
+
+<details>
+<summary>Dane ucznia i konta.</summary>
+
+<br />
 
 ```js
 await client.info.getAccountInfo()
@@ -136,9 +156,14 @@ await client.info.getAccountInfo()
 }
 ```
 
-### `info.getNotifications()`
+</details>
 
-Liczniki nowości z górnego menu.
+#### `info.getNotifications()`
+
+<details>
+<summary>Liczniki nowości z górnego menu.</summary>
+
+<br />
 
 ```js
 await client.info.getNotifications()
@@ -148,9 +173,14 @@ await client.info.getNotifications()
 { grades: 3, absence: 12, inbox: 1, announcements: 0, calendar: 4, homework: 0 }
 ```
 
-### `info.getLuckyNumber()`
+</details>
 
-Szczęśliwy numerek albo `0`, gdy go nie ma.
+#### `info.getLuckyNumber()`
+
+<details>
+<summary>Szczęśliwy numerek albo <code>0</code>, gdy go nie ma.</summary>
+
+<br />
 
 ```js
 await client.info.getLuckyNumber()
@@ -160,11 +190,18 @@ await client.info.getLuckyNumber()
 17
 ```
 
-## Plan lekcji i terminarz
+</details>
 
-### `calendar.getTimetable(od?, do?)`
+### Plan lekcji i terminarz
 
-Plan lekcji na podany tydzień, od poniedziałku do niedzieli. Bez dat zwraca bieżący tydzień.
+#### `calendar.getTimetable(od?, do?)`
+
+<details>
+<summary>Plan lekcji na podany tydzień, od poniedziałku do niedzieli.</summary>
+
+<br />
+
+Bez dat zwraca bieżący tydzień.
 
 ```js
 await client.calendar.getTimetable('2026-01-05', '2026-01-11')
@@ -206,9 +243,16 @@ await client.calendar.getTimetable('2026-01-05', '2026-01-11')
 - `flag` to etykieta z Librusa albo `null`.
 - `original` to lekcja, którą zastąpiono, albo `null`.
 
-### `calendar.getCalendar(miesiąc?, rok?)`
+</details>
 
-Wpisy z terminarza, pogrupowane po dniach. Dni bez wpisów są pominięte. Miesiące liczą się od 1, a domyślny jest bieżący.
+#### `calendar.getCalendar(miesiąc?, rok?)`
+
+<details>
+<summary>Wpisy z terminarza, pogrupowane po dniach.</summary>
+
+<br />
+
+Dni bez wpisów są pominięte. Miesiące liczą się od 1, a domyślny jest bieżący.
 
 ```js
 await client.calendar.getCalendar(2, 2026)
@@ -230,9 +274,16 @@ await client.calendar.getCalendar(2, 2026)
 
 `id: -1` oznacza wpis bez szczegółów. `info` może mieć wartość `undefined`.
 
-### `calendar.getEvent(id)`
+</details>
 
-Szczegóły wpisu z terminarza. Pola, których Librus nie pokazuje, są pominięte.
+#### `calendar.getEvent(id)`
+
+<details>
+<summary>Szczegóły wpisu z terminarza.</summary>
+
+<br />
+
+Pola, których Librus nie pokazuje, są pominięte.
 
 ```js
 await client.calendar.getEvent(7001)
@@ -262,11 +313,16 @@ await client.calendar.getEvent(7002, true)
 { teacher: 'Nowak Zofia', range: '2026-02-02 - 2026-02-04', added: '2026-01-30' }
 ```
 
-## Wiadomości i ogłoszenia
+</details>
 
-### `inbox.listInbox(folder)`
+### Wiadomości i ogłoszenia
 
-Lista wiadomości w folderze: `5` to odebrane, a `6` wysłane.
+#### `inbox.listInbox(folder)`
+
+<details>
+<summary>Lista wiadomości w folderze: <code>5</code> to odebrane, a <code>6</code> wysłane.</summary>
+
+<br />
 
 ```js
 await client.inbox.listInbox(5)
@@ -284,9 +340,14 @@ await client.inbox.listInbox(5)
 ]
 ```
 
-### `inbox.getMessage(folder, id)`
+</details>
 
-Treść wiadomości i lista załączników.
+#### `inbox.getMessage(folder, id)`
+
+<details>
+<summary>Treść wiadomości i lista załączników.</summary>
+
+<br />
 
 ```js
 await client.inbox.getMessage(5, 9001)
@@ -309,9 +370,16 @@ await client.inbox.getMessage(5, 9001)
 
 `content` to czysty tekst, a `html` zachowuje formatowanie.
 
-### `inbox.getFile(path)`
+</details>
 
-Załącznik jako strumień do odczytu. Ścieżkę weź z `files`.
+#### `inbox.getFile(path)`
+
+<details>
+<summary>Załącznik jako strumień do odczytu.</summary>
+
+<br />
+
+Ścieżkę weź z `files`.
 
 ```js
 import { createWriteStream } from 'node:fs'
@@ -324,9 +392,14 @@ for (const { name, path } of message.files)
   await pipeline(await client.inbox.getFile(path), createWriteStream(basename(name)))
 ```
 
-### `inbox.listReceivers()`
+</details>
 
-Osoby, do których możesz napisać, według typu.
+#### `inbox.listReceivers()`
+
+<details>
+<summary>Osoby, do których możesz napisać, według typu.</summary>
+
+<br />
 
 ```js
 await client.inbox.listReceivers()
@@ -345,9 +418,16 @@ await client.inbox.listReceivers()
 
 Klucza `rodzic` nie ma, gdy nie udało się ustalić klasy.
 
-### `inbox.sendMessage(odbiorcy, tytuł, treść)`
+</details>
 
-Wysyła wiadomość. Odbiorca to `id` z `listReceivers()` albo tablica takich `id`.
+#### `inbox.sendMessage(odbiorcy, tytuł, treść)`
+
+<details>
+<summary>Wysyła wiadomość.</summary>
+
+<br />
+
+Odbiorca to `id` z `listReceivers()` albo tablica takich `id`.
 
 ```js
 await client.inbox.sendMessage([1002, 1003], 'Tytuł', 'Treść')
@@ -357,9 +437,14 @@ await client.inbox.sendMessage([1002, 1003], 'Tytuł', 'Treść')
 'Wiadomość została wysłana'
 ```
 
-### `inbox.removeMessage(id)`
+</details>
 
-Usuwa wiadomość.
+#### `inbox.removeMessage(id)`
+
+<details>
+<summary>Usuwa wiadomość.</summary>
+
+<br />
 
 ```js
 await client.inbox.removeMessage(9002)
@@ -369,9 +454,14 @@ await client.inbox.removeMessage(9002)
 'Wiadomość została usunięta'
 ```
 
-### `inbox.listAnnouncements()`
+</details>
 
-Ogłoszenia szkolne.
+#### `inbox.listAnnouncements()`
+
+<details>
+<summary>Ogłoszenia szkolne.</summary>
+
+<br />
 
 ```js
 await client.inbox.listAnnouncements()
@@ -381,11 +471,18 @@ await client.inbox.listAnnouncements()
 [{ title: 'Dzień "otwarty"', user: 'Dyrektor', date: '2026-01-02', content: 'Zapraszamy!\nOd 10.' }]
 ```
 
-## Nieobecności
+</details>
 
-### `absence.getAbsences()`
+### Nieobecności
 
-Dni z listy frekwencji: pod kluczem `0` pierwszy okres, a pod `1` drugi. Okresu bez wpisów nie ma w wyniku.
+#### `absence.getAbsences()`
+
+<details>
+<summary>Dni z listy frekwencji: pod kluczem <code>0</code> pierwszy okres, a pod <code>1</code> drugi.</summary>
+
+<br />
+
+Okresu bez wpisów nie ma w wyniku.
 
 ```js
 await client.absence.getAbsences()
@@ -412,9 +509,16 @@ await client.absence.getAbsences()
 
 `table` to kolejne lekcje, a `null` oznacza lekcję bez wpisu. `info` to pięć ostatnich kolumn tabeli z Librusa.
 
-### `absence.getAbsence(id)`
+</details>
 
-Szczegóły jednego wpisu. Pole `category` nie zawsze występuje.
+#### `absence.getAbsence(id)`
+
+<details>
+<summary>Szczegóły jednego wpisu.</summary>
+
+<br />
+
+Pole `category` nie zawsze występuje.
 
 ```js
 await client.absence.getAbsence(501)
@@ -433,11 +537,16 @@ await client.absence.getAbsence(501)
 }
 ```
 
-## Zadania domowe
+</details>
 
-### `homework.listSubjects()`
+### Zadania domowe
 
-Przedmioty, po których można filtrować zadania.
+#### `homework.listSubjects()`
+
+<details>
+<summary>Przedmioty, po których można filtrować zadania.</summary>
+
+<br />
 
 ```js
 await client.homework.listSubjects()
@@ -450,9 +559,14 @@ await client.homework.listSubjects()
 ]
 ```
 
-### `homework.listHomework(przedmiot, od, do)`
+</details>
 
-Zadania z podanego okresu. `-1` oznacza wszystkie przedmioty.
+#### `homework.listHomework(przedmiot, od, do)`
+
+<details>
+<summary>Zadania z podanego okresu. <code>-1</code> oznacza wszystkie przedmioty.</summary>
+
+<br />
 
 ```js
 await client.homework.listHomework(-1, '2026-01-01', '2026-01-31')
@@ -473,9 +587,14 @@ await client.homework.listHomework(-1, '2026-01-01', '2026-01-31')
 ]
 ```
 
-### `homework.getHomework(id)`
+</details>
 
-Treść zadania.
+#### `homework.getHomework(id)`
+
+<details>
+<summary>Treść zadania.</summary>
+
+<br />
 
 ```js
 await client.homework.getHomework(8001)
@@ -491,6 +610,8 @@ await client.homework.getHomework(8001)
   content: 'Zadanie 1\nZadanie 2'
 }
 ```
+
+</details>
 
 ## Błędy i brak danych
 
