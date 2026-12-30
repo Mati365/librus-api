@@ -4,6 +4,7 @@ export interface InboxEntry {
   title: string
   date: string
   read: boolean
+  hasAttachments: boolean
 }
 
 export interface Attachment {

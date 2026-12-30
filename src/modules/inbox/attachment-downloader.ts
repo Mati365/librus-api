@@ -1,6 +1,6 @@
-import type { AxiosInstance, AxiosRequestConfig } from 'axios'
+import type { AxiosRequestConfig } from 'axios'
 import type { Readable } from 'node:stream'
-import type { LibrusOptions } from '../../types/index.js'
+import type { Librus } from '../../librus.js'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { createForm } from '../../utils/form.js'
 import { numberOption } from '../../utils/numbers.js'
@@ -17,13 +17,9 @@ const STREAM_CONFIG: AxiosRequestConfig = {
 /** Downloads message attachments, which Librus serves from a separate host. */
 export class AttachmentDownloader {
   /**
-   * @param caller  HTTP client
-   * @param options Options of the Librus client
+   * @param api Librus client
    */
-  constructor(
-    private readonly caller: AxiosInstance,
-    private readonly options: LibrusOptions,
-  ) {}
+  constructor(private readonly api: Librus) {}
 
   /**
    * Download an attachment.
@@ -51,10 +47,10 @@ export class AttachmentDownloader {
    * @returns URL on the file server
    */
   private async findFile(url: string): Promise<string> {
-    const response = await this.caller.get(url, {
+    const response = await this.api._send(caller => caller.get(url, {
       maxRedirects: 0,
       validateStatus: null,
-    })
+    }))
 
     const location = response.headers.location as string | undefined
 
@@ -77,8 +73,8 @@ export class AttachmentDownloader {
       throw new Error('Attachment redirect did not contain a single-use key.')
     }
 
-    const attempts = Math.floor(numberOption(this.options.filePollAttempts, { fallback: 10, max: 100 }))
-    const delay = numberOption(this.options.filePollDelay, { fallback: 500, max: 60_000, zero: true })
+    const attempts = Math.floor(numberOption(this.api.options.filePollAttempts, { fallback: 10, max: 100 }))
+    const delay = numberOption(this.api.options.filePollDelay, { fallback: 500, max: 60_000, zero: true })
 
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
       if (await this.isReady(key)) {
@@ -100,7 +96,7 @@ export class AttachmentDownloader {
    * @returns Whether it is ready
    */
   private async isReady(singleUseKey: string): Promise<boolean> {
-    const { data } = await this.caller.post<FileStatus | string | null>(
+    const { data } = await this.api.caller.post<FileStatus | string | null>(
       CHECK_KEY_URL,
       createForm({ singleUseKey }),
     )
@@ -117,7 +113,7 @@ export class AttachmentDownloader {
    * @returns Stream with the content
    */
   private async openStream(url: string): Promise<Readable> {
-    const { data } = await this.caller.get<Readable>(url, STREAM_CONFIG)
+    const { data } = await this.api.caller.get<Readable>(url, STREAM_CONFIG)
 
     return data
   }

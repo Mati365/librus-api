@@ -19,6 +19,7 @@ describeContract('inbox', (context) => {
         title: 'Wycieczka & zgoda',
         date: '2026-01-05 12:00:00',
         read: false,
+        hasAttachments: true,
       },
       {
         id: 9002,
@@ -26,6 +27,7 @@ describeContract('inbox', (context) => {
         title: 'Zebranie',
         date: '2026-01-04 08:30:00',
         read: true,
+        hasAttachments: false,
       },
     ])
     await expect(context.client.inbox.listInbox(7)).resolves.toEqual([])
@@ -306,5 +308,37 @@ describeContract('inbox', (context) => {
 
   it('getFile throws synchronously for a foreign URL', () => {
     expect(() => context.client.inbox.getFile('https://example.com/file')).toThrow('Attachment URL must use HTTPS on a librus.pl host.')
+  })
+
+  const messageRow = (id: number) => `<tr><td></td><td></td><td><a href="/wiadomosci/1/5/${id}/f0">Kowal Jan</a></td>
+    <td style="font-weight: bold"><a href="/wiadomosci/1/5/${id}/f0">Tytuł</a></td><td>2026-01-01</td><td></td></tr>`
+  const folderPage = (rows: string, pagination = '') => layout(`<table class="container-message"><tbody><tr><td>
+    ${pagination}<table class="decorated stretch"><tbody>${rows}</tbody></table></td></tr></tbody></table>`)
+
+  it('listInbox of an empty folder', async () => {
+    context.fake.respond('GET /wiadomosci/5', folderPage('<tr class="line0"><td colspan="6"> Brak wiadomości </td></tr>'))
+
+    await expect(context.client.inbox.listInbox(5)).resolves.toEqual([])
+  })
+
+  it('listInbox with a page number', async () => {
+    context.fake.respond('POST /wiadomosci/1/5', folderPage(messageRow(1), '<div class="pagination"><span>Strona&nbsp;2&nbsp;z&nbsp;2</span></div>'))
+
+    await expect(context.client.inbox.listInbox(5, 2)).resolves.toMatchObject([
+      { id: 1, read: false },
+    ])
+    expect(context.fake.requests[0]?.fields).toEqual([
+      ['numer_strony105', '1'],
+      ['porcjowanie_pojemnik105', '105'],
+    ])
+
+    // Librus repeats the last page.
+    await expect(context.client.inbox.listInbox(5, 3)).resolves.toEqual([])
+  })
+
+  it('listInbox after the only page', async () => {
+    context.fake.respond('POST /wiadomosci/1/5', folderPage(messageRow(1)))
+
+    await expect(context.client.inbox.listInbox(5, 2)).resolves.toEqual([])
   })
 })

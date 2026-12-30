@@ -1,6 +1,7 @@
-import type { AnyNode, Element, LibrusDocument } from '../../types/index.js'
-import type { Grade, Semester, SubjectGrades } from './types.js'
+import type { Element, LibrusDocument } from '../../types/index.js'
+import type { Semester, SubjectGrades } from './types.js'
 import { RowCells } from '../../utils/row-cells.js'
+import { parseGrades } from './grade-parser.js'
 
 /** Reads a row of the grades table. */
 export class SubjectGradesParser {
@@ -42,10 +43,8 @@ export class SubjectGradesParser {
    * @returns Semester
    */
   private parseSemester(column: number): Semester {
-    const boxes = this.cells.at(column).find('span.grade-box').toArray()
-
     return {
-      grades: boxes.map(box => this.parseGrade(box)),
+      grades: parseGrades(this.$, this.cells.at(column)),
       tempAverage: this.parseAverage(column + 1),
       average: this.parseAverage(column + 2),
     }
@@ -59,24 +58,5 @@ export class SubjectGradesParser {
    */
   private parseAverage(column: number): number {
     return Number.parseFloat(this.cells.text(column).replace(',', '.'))
-  }
-
-  /**
-   * Parse a single grade.
-   *
-   * @param box Box with a link to the grade
-   * @returns Grade
-   */
-  private parseGrade(box: AnyNode): Grade {
-    const link = this.$(box).find('a').first()
-    const href = link.attr('href') ?? ''
-    const title = link.attr('title') ?? ''
-
-    return {
-      id: Number.parseInt(href.slice(href.lastIndexOf('/') + 1)),
-      info: title.replace(/<\s*br\s*(?:\/\s*)?>/g, '\n'),
-      // Asterisks mark corrected grades.
-      value: link.text().trim().replace(/\*+$/, '').trim(),
-    }
   }
 }

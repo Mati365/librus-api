@@ -167,6 +167,20 @@ describeContract('calendar', (context) => {
           room: '1',
           time: second,
           ...plain,
+          groups: [
+            {
+              subject: 'Grupa 1',
+              teacher: 'A B',
+              room: '1',
+              time: second,
+            },
+            {
+              subject: 'Grupa 2',
+              teacher: 'C D',
+              room: '2',
+              time: second,
+            },
+          ],
         },
       ],
       Friday: [
@@ -252,6 +266,26 @@ describeContract('calendar', (context) => {
     await context.client.calendar.getTimetable('2020-01-01')
     expect(requestedFields()).toEqual([
       ['tydzien', week],
+    ])
+  })
+
+  it('getTimetable with lessons which swapped places', async () => {
+    const label = '<a href="javascript:void(0);" title=""><div class="center plan-lekcji-info">przesunięcie</div></a>'
+    const lesson = (subject: string) => `<div class="text"><b>${subject}</b><br/>- Kowal Jan s. 1</div>`
+
+    context.fake.respond('POST /przegladaj_plan_lekcji', layout(`<table class="decorated plan-lekcji"><tbody>
+      <tr class="line1"><td>1</td><th>08:00 - 08:45</th>
+      <td><s></s>${label}<s>${lesson('Matematyka')}</s>${label}${lesson('Historia')}</td><td>1</td></tr></tbody></table>`))
+
+    const { table } = await context.client.calendar.getTimetable()
+
+    expect(table.Monday).toMatchObject([
+      {
+        subject: 'Historia',
+        cancelled: false,
+        flag: 'przesunięcie',
+        original: { subject: 'Matematyka' },
+      },
     ])
   })
 })

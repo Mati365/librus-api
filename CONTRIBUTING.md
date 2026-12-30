@@ -50,6 +50,6 @@ Actions → **Release** → *Run workflow* na `master` i wybór `patch`, `minor`
 
 Jednorazowa konfiguracja:
 
-- npmjs.com → librus-api → Settings → Trusted Publisher: GitHub Actions, repozytorium `Mati365/librus-api`, workflow `release.yml`, environment `npm`,
+- npmjs.com → librus-api → Settings → Trusted Publisher: GitHub Actions, repozytorium `Mati365/librus-api`, workflow `release.yml`, environment `npm`, a w *Allowed actions* zaznaczone `npm publish` (domyślnie jest tylko `npm stage publish` i publikacja kończy się błędem 403),
 - GitHub → Settings → Environments: `npm` (opcjonalnie z wymaganym zatwierdzeniem),
 - jeśli `master` jest chroniony, pozwól `github-actions[bot]` na push.

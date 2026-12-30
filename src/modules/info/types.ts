@@ -36,6 +36,8 @@ export interface Grade {
   id: number
   info: string
   value: string
+  /** Present when the grade has been replaced by a later one */
+  corrected?: true
 }
 
 export interface Semester {
@@ -53,4 +55,18 @@ export interface SubjectGrades {
   tempAverage: number
   /** `NaN` when not available */
   average: number
+}
+
+export interface PointSemester {
+  grades: Grade[]
+  /** Text shown by Librus, `null` without a result */
+  result: string | null
+}
+
+export interface SubjectPointGrades {
+  name: string
+  /** Always two semesters */
+  semester: PointSemester[]
+  /** Result of the year as shown by Librus, `null` without it */
+  result: string | null
 }

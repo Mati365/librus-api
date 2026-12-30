@@ -71,6 +71,16 @@ export const gradesPage = layout(`
 <tr class="other"><td></td><td>Inna klasa wiersza</td></tr>
 </tbody></table>`)
 
+// Based on a row from https://github.com/procaktomasz/LibrusSynergiaHA/issues/22, with made up values.
+export const pointGradesPage = layout(`
+<table class="decorated stretch"><tbody>
+<tr class="line0"><td class="center micro screen-only"><img src="/images/tree_colapsed.png" id="przedmioty_OP_96760_node"></td>
+  <td>Wychowanie fizyczne</td>
+  <td><span class="grade-box"><a title="Kategoria: Aktywność (0-100)&lt;br&gt;Licz do wyniku: TAK" href="/przegladaj_oceny_punktowe/szczegoly/201">80</a></span></td>
+  <td class="center"> 80% </td><td>Brak ocen</td><td class="center"> - </td><td class="center"> - </td></tr>
+<tr class="line1" name="przedmioty_OP_all" id="przedmioty_OP_96760" style="display: none;"><td><img id="przedmioty_OP_x"></td><td colspan="9"></td></tr>
+</tbody></table>`)
+
 function row(key: string, value: string, index: number): string {
   return `<tr class="line${index % 2}"><th>${key}</th><td>${value}</td></tr>`
 }
@@ -327,7 +337,9 @@ export function inboxPage(folder: number, messages: readonly Message[]): string 
   const rows = messages.filter(message => message.folder === folder).map((message, index) => {
     const style = message.read ? '' : ' style="font-weight: bold;"'
 
-    return `<tr class="line${index % 2}"><td><input type="checkbox"></td><td></td><td${style}> <a href="/wiadomosci/1/${folder}/${message.id}/f0">${escapeHtml(message.user)}</a></td>
+    return `<tr class="line${index % 2}"><td><input type="checkbox"></td><td>${message.files.length > 0
+      ? '<img src="/assets/img/homework_files_icons/clip.png">'
+      : ''}</td><td${style}> <a href="/wiadomosci/1/${folder}/${message.id}/f0">${escapeHtml(message.user)}</a></td>
 <td${style}><a href="/wiadomosci/1/${folder}/${message.id}/f0"> ${escapeHtml(message.title)} </a></td><td${style}>${message.date}</td><td></td></tr>`
   })
 

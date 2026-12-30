@@ -79,7 +79,7 @@ export class AuthorizationFlow {
     const continuation = locationOf(response) || response.data?.goTo
 
     if (!continuation) {
-      throw new Error('Librus login did not provide a continuation URL.')
+      throw new Error(response.data?.errors?.[0]?.message ?? 'Librus login did not provide a continuation URL.')
     }
 
     return continuation
@@ -189,4 +189,5 @@ function shiftCharacters(value: number): string {
 
 interface LoginResponse {
   goTo?: string
+  errors?: { message?: string }[]
 }

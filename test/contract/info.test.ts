@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { detailsTable, layout } from '../fake-librus/pages.ts'
+import { detailsTable, layout, pointGradesPage } from '../fake-librus/pages.ts'
 import { describeContract } from '../setup.ts'
 
 describeContract('info', (context) => {
@@ -64,7 +64,12 @@ describeContract('info', (context) => {
         {
           grades: [
             { id: 101, info: 'Kategoria: Sprawdzian\nData: 2026-10-01 (czw.)\nNauczyciel: Kowal Jan', value: '5' },
-            { id: 102, info: 'Kategoria: Kartkówka\nWaga: 1', value: '1' },
+            {
+              id: 102,
+              info: 'Kategoria: Kartkówka\nWaga: 1',
+              value: '1',
+              corrected: true,
+            },
             { id: 103, info: 'Poprawa', value: '4+' },
           ],
           tempAverage: 4.5,
@@ -174,5 +179,42 @@ describeContract('info', (context) => {
       message: 'Request failed with status code 500',
       response: { status: 500, data: 'Błąd' },
     })
+  })
+
+  it('getGrades with descriptive grades without links', async () => {
+    const box = '<span class="grade-box tooltip" title="Data: 2026-09-20&lt;br&gt;Nauczyciel: Kowal Jan"><span class="ocena"> 6 </span></span>'
+
+    context.fake.respond('GET /przegladaj_oceny/uczen', layout(`<table class="decorated stretch"></table>
+      <table class="decorated stretch"><tbody><tr class="line0"><td></td><td>Plastyka</td><td>${box}</td></tr></tbody></table>`))
+
+    const [subject] = await context.client.info.getGrades()
+
+    expect(subject?.semester[0]?.grades).toEqual([
+      { id: Number.NaN, info: 'Data: 2026-09-20\nNauczyciel: Kowal Jan', value: '6' },
+    ])
+  })
+
+  it('getPointGrades', async () => {
+    context.fake.respond('GET /przegladaj_oceny/uczen', pointGradesPage)
+
+    await expect(context.client.info.getPointGrades()).resolves.toEqual([
+      {
+        name: 'Wychowanie fizyczne',
+        semester: [
+          {
+            grades: [
+              { id: 201, info: 'Kategoria: Aktywność (0-100)\nLicz do wyniku: TAK', value: '80' },
+            ],
+            result: '80%',
+          },
+          { grades: [], result: null },
+        ],
+        result: null,
+      },
+    ])
+  })
+
+  it('getPointGrades in a school without them', async () => {
+    await expect(context.client.info.getPointGrades()).resolves.toEqual([])
   })
 })

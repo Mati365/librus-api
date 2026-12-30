@@ -61,7 +61,7 @@ const client = new Librus()
 await client.authorize('login', 'hasło')
 ```
 
-Sesja nie odnawia się sama. Gdy wygaśnie, wywołaj `authorize` ponownie.
+Gdy sesja wygaśnie, klient sam zaloguje się ponownie i powtórzy wywołanie. W tym celu trzyma login i hasło w pamięci.
 
 ## Metody
 
@@ -106,6 +106,23 @@ await client.info.getGrades()
 
 `semester[0]` to pierwszy okres, a `semester[1]` drugi. `semester[2]` i `semester[3]` to oceny z dalszych kolumn tabeli, zależnych od szkoły, np. klasyfikacyjne. Pola `tempAverage` i `average` obok `semester` dotyczą całego roku. Brak średniej to `NaN`.
 
+Ocena, którą później poprawiono, ma dodatkowo `corrected: true`. Oceny opisowe bez szczegółów mają `id` równe `NaN`.
+
+</details>
+
+#### `info.getPointGrades()`
+
+<details>
+<summary>Oceny punktowe, jeśli szkoła ich używa.</summary>
+
+<br />
+
+Każdy przedmiot ma pola `name`, `semester` i `result`. `semester` to dwa okresy, a w każdym są `grades`, takie jak w `getGrades()`, i `result`. `result` to wynik w postaci pokazanej przez Librusa albo `null`.
+
+```js
+const subjects = await client.info.getPointGrades()
+```
+
 </details>
 
 #### `info.getGrade(id)`
@@ -115,7 +132,7 @@ await client.info.getGrades()
 
 <br />
 
-Oceny punktowe pobiera `info.getPointGrade(id)`, a wynik ma te same pola.
+Szczegóły oceny punktowej pobiera `info.getPointGrade(id)`, a wynik ma te same pola.
 
 ```js
 await client.info.getGrade(101)
@@ -243,6 +260,7 @@ await client.calendar.getTimetable('2026-01-05', '2026-01-11')
 - `cancelled` oznacza lekcję przekreśloną.
 - `flag` to etykieta z Librusa albo `null`.
 - `original` to lekcja, którą zastąpiono, albo `null`.
+- `groups` występuje, gdy klasa jest podzielona na grupy, i zawiera wszystkie lekcje z tej godziny.
 
 </details>
 
@@ -318,7 +336,7 @@ await client.calendar.getEvent(7002, true)
 
 ### Wiadomości i ogłoszenia
 
-#### `inbox.listInbox(folder)`
+#### `inbox.listInbox(folder, strona?)`
 
 <details>
 <summary>Lista wiadomości w folderze: <code>5</code> to odebrane, a <code>6</code> wysłane.</summary>
@@ -336,10 +354,13 @@ await client.inbox.listInbox(5)
     user: 'Kowal Jan (Nauczyciel)',
     title: 'Wycieczka & zgoda',
     date: '2026-01-05 12:00:00',
-    read: false
+    read: false,
+    hasAttachments: true
   }
 ]
 ```
+
+Jedno wywołanie zwraca jedną stronę listy, domyślnie pierwszą, z najnowszymi wiadomościami. Za ostatnią stroną wynik to `[]`.
 
 </details>
 
@@ -621,13 +642,14 @@ await client.homework.getHomework(8001)
 
 | Sytuacja | Wynik |
 | --- | --- |
-| Zły login lub hasło | Błąd z `error.response.status === 403` |
+| Zły login lub hasło | Błąd z `error.response.status === 403`. Kolejne wywołania zwracają go bez ponownego logowania, żeby nie zablokować konta. Nową próbę zaczyna `authorize()` |
 | Błąd serwera, sieci lub przekroczony czas | Błąd [axiosa](https://axios-http.com/docs/handling_errors) |
 | Szczegóły nieistniejącej oceny, wiadomości, wydarzenia lub zadania | `0` |
 | Szczegóły nieistniejącej nieobecności | Błąd `TypeError` |
-| Brak sesji lub wygasła sesja | Zwykle puste listy, `0` albo puste pola, **bez błędu** |
+| Nieudane ponowne logowanie po wygaśnięciu sesji | Taki sam błąd jak przy logowaniu |
+| Klient bez danych logowania albo strona niedostępna dla konta | Zwykle puste listy, `0` albo puste pola, **bez błędu** |
 
-Jeśli niespodziewanie dostajesz puste wyniki, najpierw zaloguj się ponownie.
+Jeśli niespodziewanie dostajesz puste wyniki, sprawdź, czy konto widzi daną stronę w przeglądarce.
 
 ## Opcje
 

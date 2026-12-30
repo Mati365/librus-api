@@ -26,7 +26,7 @@ All return promises. `?` marks optional arguments.
 
 | Task | Call |
 | --- | --- |
-| Grades | `info.getGrades()` |
+| Grades | `info.getGrades()`, point grades: `info.getPointGrades()` |
 | Grade details | `info.getGrade(id)`, `info.getPointGrade(id)` |
 | Student and account | `info.getAccountInfo()` |
 | Unread counters | `info.getNotifications()` |
@@ -34,7 +34,7 @@ All return promises. `?` marks optional arguments.
 | Timetable | `calendar.getTimetable(from?, to?)`, Monday to Sunday as `YYYY-MM-DD` |
 | Tests and events | `calendar.getCalendar(month?, year?)`, month is 1-12 |
 | Event details | `calendar.getEvent(id)`; teacher absence: `calendar.getEvent(id, true)` |
-| Messages | `inbox.listInbox(folder)`: 5 received, 6 sent |
+| Messages | `inbox.listInbox(folder, page?)`: 5 received, 6 sent; one page per call, `[]` after the last one |
 | Message with attachments | `inbox.getMessage(folder, id)` |
 | Download an attachment | `inbox.getFile(path)`, path from `message.files`, resolves with a Node stream |
 | People to write to | `inbox.listReceivers()` |
@@ -47,12 +47,13 @@ All return promises. `?` marks optional arguments.
 ## Pitfalls
 
 - Missing details resolve with `0`, not an error: check `if (!grade)`. Only `getAbsence` rejects.
-- An expired session usually gives empty results without an error. The client does not sign in again by itself: call `authorize()`, then retry once.
+- The client signs in again by itself when the session expires. Empty results usually mean that there is no data or the account has no access to the page.
 - A wrong password rejects with `error.response.status === 403`. Do not retry it in a loop.
 - `getGrades()`: `semester[0]` and `semester[1]` are the semesters; later elements hold grades from further columns. Missing averages are `NaN`; grade values are strings such as `'4+'` or `'np'`.
 - `getAbsences()` returns `{ 0: days, 1: days }` by semester; a semester without entries is missing.
 - `getCalendar()` returns an array of days, each an array of entries. `id: -1` means no details to fetch.
-- In a timetable `null` is a free hour. Show `cancelled` lessons as cancelled.
+- `corrected: true` marks a grade replaced by a later one: skip it in averages.
+- In a timetable `null` is a free hour. `groups` lists all lessons when the class is split. Show `cancelled` lessons as cancelled.
 - Sanitize `message.html` before rendering; `message.content` is plain text.
 
 ## Rules

@@ -78,10 +78,10 @@ export class TimetableParser {
       .filter(box => box.trim())
 
     // Struck-through lessons are cancelled or moved.
-    const activeBox = boxes.find(box => !isStruckThrough(box))
+    const groups = boxes.filter(box => !isStruckThrough(box)).map(box => parseLesson(box, time))
     const struckBox = boxes.find(isStruckThrough)
 
-    const active = activeBox && parseLesson(activeBox, time)
+    const [active] = groups
     const struck = struckBox && parseLesson(struckBox, time)
     const lesson = active ?? struck
 
@@ -95,6 +95,7 @@ export class TimetableParser {
       cancelled: !active,
       flag: this.parseFlag(cell),
       original: (active && struck) ?? null,
+      ...(groups.length > 1 && { groups }),
     }
   }
 
@@ -111,7 +112,10 @@ export class TimetableParser {
       .map(label => this.$(label).trim())
       .filter(Boolean)
 
-    return labels.join(', ') || null
+    // Lessons which swapped places have the same label twice.
+    return [
+      ...new Set(labels),
+    ].join(', ') || null
   }
 }
 

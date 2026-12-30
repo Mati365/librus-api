@@ -1,11 +1,14 @@
 import type { OrMissing } from '../../types/index.js'
-import type { AccountInfo, GradeDetails, Notifications, SubjectGrades } from './types.js'
+import type { AccountInfo, GradeDetails, Notifications, SubjectGrades, SubjectPointGrades } from './types.js'
 import { Resource } from '../resource.js'
 import { parseAccount } from './account-parser.js'
 import { parseGradeDetails } from './grade-details-parser.js'
+import { parsePointGrades } from './point-grades-parser.js'
 import { SubjectGradesParser } from './subject-grades-parser.js'
 
 const GRADES_TABLE = 'table.decorated.stretch:eq(1)'
+// Hidden rows with details have an id.
+const POINT_GRADES_ROW = 'tr:not([id]):has(> td > img[id^="przedmioty_OP_"])'
 const GRADES_ROW = 'tr[class^=\'line\']:not([name])'
 
 /** Grades, the account and the start page */
@@ -101,5 +104,15 @@ export class Info extends Resource {
       `${GRADES_TABLE} > tbody > ${GRADES_ROW},${GRADES_TABLE} > ${GRADES_ROW}`,
       ($, row) => new SubjectGradesParser($, row).parse(),
     )
+  }
+
+  /**
+   * Get point grades from all subjects. Only some schools use them.
+   *
+   * @see https://synergia.librus.pl/przegladaj_oceny/uczen
+   * @returns Subjects with point grades
+   */
+  getPointGrades(): Promise<SubjectPointGrades[]> {
+    return this.api._mapper('przegladaj_oceny/uczen', POINT_GRADES_ROW, parsePointGrades)
   }
 }

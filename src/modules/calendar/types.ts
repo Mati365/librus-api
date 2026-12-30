@@ -41,6 +41,8 @@ export interface TimetableLesson extends Lesson {
   flag: string | null
   /** Struck-through lesson replaced by this one */
   original: Lesson | null
+  /** All lessons held at the same time, present when the class is split into groups */
+  groups?: Lesson[]
 }
 
 export type Weekday = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'

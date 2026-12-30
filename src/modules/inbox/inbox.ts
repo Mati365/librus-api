@@ -2,7 +2,7 @@ import type { Readable } from 'node:stream'
 import type { LibrusDocument, OrMissing } from '../../types/index.js'
 import type { Announcement, InboxEntry, Message, ReceiversByType } from './types.js'
 import { page_url } from '../../config.js'
-import { loadDocument } from '../../utils/document.js'
+import { arrayMapper, loadDocument } from '../../utils/document.js'
 import { createForm } from '../../utils/form.js'
 import { Resource } from '../resource.js'
 import { parseAnnouncement } from './announcement-parser.js'
@@ -53,14 +53,13 @@ export class Inbox extends Resource {
    * @returns Confirmation shown by Librus
    */
   async removeMessage(messageId: number | string): Promise<string> {
-    const caller = await this.api._authorizedCaller()
     const form = createForm({
       tak: 'Tak',
       id: 1,
       Wid: messageId,
       poprzednia: 6,
     })
-    const response = await caller.post<string>(`${page_url}/wiadomosci`, form)
+    const response = await this.api._send(caller => caller.post<string>(`${page_url}/wiadomosci`, form))
     const confirmation = readConfirmation(loadDocument(response.data))
 
     if (!confirmation) {
@@ -122,14 +121,22 @@ export class Inbox extends Resource {
    *
    * @see https://synergia.librus.pl/wiadomosci
    * @param folderId Folder ID, 5 for received and 6 for sent messages
-   * @returns Messages without their content
+   * @param page     Page number, the first one has the latest messages
+   * @returns Messages without their content, none after the last page
    */
-  listInbox(folderId: number): Promise<InboxEntry[]> {
-    return this.api._mapper(
-      `wiadomosci/${folderId}`,
-      'table.container-message table.decorated.stretch tbody tr',
-      parseInboxEntry,
-    )
+  async listInbox(folderId: number, page = 1): Promise<InboxEntry[]> {
+    const $ = page > 1
+      ? await this.api._request('post', `wiadomosci/1/${folderId}`, createForm({
+          numer_strony105: page - 1,
+          porcjowanie_pojemnik105: 105,
+        }))
+      : await this.api._request('get', `wiadomosci/${folderId}`)
+
+    if (page > countPages($)) {
+      return []
+    }
+
+    return arrayMapper($, parseInboxEntry, 'table.container-message table.decorated.stretch tbody tr')
   }
 
   /**
@@ -176,4 +183,16 @@ function createRecipientFields(ids: readonly (number | string)[]): Record<string
     `DoKogo[${index}]`,
     id.toString(),
   ]))
+}
+
+/**
+ * Read the number of pages from a text such as "Strona 1 z 5".
+ *
+ * @param $ Page of a folder
+ * @returns Number of pages
+ */
+function countPages($: LibrusDocument): number {
+  const [, count = '1'] = $('div.pagination > span').text().match(/z\s*(\d+)/) ?? []
+
+  return Number.parseInt(count)
 }

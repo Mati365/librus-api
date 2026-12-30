@@ -71,10 +71,10 @@ describe('documentation', () => {
         .filter(name => /^(?:get|list|send|remove)/.test(name))
         .map(name => `${module}.${name}(`))
 
-    expect(methods).toHaveLength(21)
+    expect(methods).toHaveLength(22)
     expect(methods.filter(method => !readme.includes(method))).toEqual([])
     expect(methods.filter(method => !skill.includes(method))).toEqual([])
-    // All methods except getPointGrade and getFile have an example, getEvent has two.
+    // All methods except getPointGrade, getPointGrades and getFile have an example, getEvent has two.
     expect(examples).toHaveLength(20)
   })
 })

@@ -1,4 +1,4 @@
-import type { AxiosInstance } from 'axios'
+import type { AxiosInstance, AxiosResponse } from 'axios'
 import type { Readable } from 'node:stream'
 import type { Cookie } from 'tough-cookie'
 import type { Credentials, LibrusDocument, LibrusOptions, OrMissing, Parser, Truthy } from './types/index.js'
@@ -87,7 +87,8 @@ export class Librus {
    *
    * With credentials passed to the constructor it is optional and needs no
    * arguments, but calling it early makes the first call faster. Credentials
-   * passed here replace those from the constructor, which are then forgotten.
+   * passed here replace those from the constructor. The client keeps them in
+   * memory to sign in again when the session expires.
    *
    * @param login Librus login
    * @param pass  Librus password
@@ -102,15 +103,14 @@ export class Librus {
   }
 
   /**
-   * Get the HTTP client once the session is ready.
+   * Make a request in a working session, signing in when it is needed.
    *
    * @internal
-   * @returns HTTP client
+   * @param send Makes the request, called again after renewing an expired session
+   * @returns Response
    */
-  async _authorizedCaller(): Promise<AxiosInstance> {
-    await this.#session.ready()
-
-    return this.caller
+  _send<T>(send: (caller: AxiosInstance) => Promise<AxiosResponse<T>>): Promise<AxiosResponse<T>> {
+    return this.#session.request(send)
   }
 
   /**
@@ -125,8 +125,7 @@ export class Librus {
     const url = apiFunction.startsWith('https://')
       ? apiFunction
       : `${page_url}/${apiFunction}`
-    const caller = await this._authorizedCaller()
-    const response = await caller.request<string>({ method, url, data })
+    const response = await this._send(caller => caller.request<string>({ method, url, data }))
 
     return loadDocument(response.data)
   }
@@ -141,8 +140,7 @@ export class Librus {
     // Not a part of the promise: invalid paths have always thrown synchronously.
     const url = safeLibrusUrl(path, `${page_url}/`)
 
-    return this._authorizedCaller()
-      .then(caller => new AttachmentDownloader(caller, this.options).download(url))
+    return new AttachmentDownloader(this).download(url)
   }
 
   /**
