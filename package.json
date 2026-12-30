@@ -1,11 +1,10 @@
 {
   "name": "librus-api",
+  "type": "commonjs",
   "version": "2.20.0",
   "description": "Simple synergia.librus.pl site scraping API",
-  "main": "lib/api.js",
-  "scripts": {
-    "pretty": "yarn prettier --write ."
-  },
+  "author": "Mateusz Bagiński, Krzysztof Rzymkowski",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mati365/librus-api.git"
@@ -14,17 +13,46 @@
     "librus",
     "api"
   ],
-  "author": "Mateusz Bagiński, Krzysztof Rzymkowski",
-  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./lib/api.d.ts",
+      "default": "./lib/api.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "lib/api.js",
+  "types": "lib/api.d.ts",
+  "files": [
+    "lib",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "check": "npm run lint && npm run typecheck && npm test && npm run check:package",
+    "check:package": "publint --strict",
+    "fake-librus": "node test/fake-librus/serve.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
+    "pretypecheck": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
   "dependencies": {
-    "axios": "^1.12.2",
-    "axios-cookiejar-support": "^6.0.4",
-    "cheerio": "^1.1.2",
-    "form-data": "^4.0.5",
-    "lodash": "^4.17.21",
-    "tough-cookie": "^6.0.0"
+    "axios": "^1.23.0",
+    "cheerio": "^1.2.0",
+    "tough-cookie": "^6.1.1"
   },
   "devDependencies": {
-    "prettier": "2.8.1"
+    "@antfu/eslint-config": "^11.0.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

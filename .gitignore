@@ -1,7 +1,10 @@
 node_modules/
+lib/
 .*
 !.gitignore
-!.prettierrc
+!.github/
+!.claude/
+.claude/*
+!.claude/agents/
 *.log
-test.js
 librus-api-*.tgz

@@ -1,132 +1,552 @@
 # librus-api
 
 [![npm](https://img.shields.io/npm/v/librus-api.svg?style=flat)](https://www.npmjs.com/package/librus-api)
-[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat)](http://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat)](LICENSE)
 
-Otwartoźródłowy klient HTTP parsujący odpowiedzi HTML serwera dziennika elektronicznego Librus / Synergia. 
+Nieoficjalny klient dziennika elektronicznego Librus Synergia dla Node.js. Loguje się na konto ucznia lub rodzica i zwraca oceny, plan lekcji, wiadomości, nieobecności i zadania jako zwykłe obiekty.
 
-**⚠️ WAŻNE OSTRZEŻENIE**
+> [!WARNING]
+> Biblioteka nie jest produktem firmy Librus ani nie jest z nią powiązana. Działa jak przeglądarka i odczytuje strony HTML, co może być niezgodne z [regulaminem Synergii](https://synergia.librus.pl/regulamin), w szczególności z zakazem systematycznego pobierania danych.
+>
+> Służy wyłącznie do prywatnego i edukacyjnego użytku na własnym koncie. Nie używaj jej komercyjnie, do botów, monitoringu klas ani scrapingu na dużą skalę i szanuj limity serwerów. Robisz to na własne ryzyko: autor nie odpowiada za blokadę konta, utratę danych ani inne konsekwencje.
 
-- Ta biblioteka **nie jest oficjalnym produktem** firmy Librus / Synergia i nie jest z nimi powiązana w żaden sposób.
-- Jest to nieoficjalny, reverse-engineered klient HTTP działający jak zwykła przeglądarka.
-- Korzystanie z niej może być niezgodne z [Regulaminem Synergia](https://synergia.librus.pl/regulamin) (w szczególności zakazem systematycznego pobierania danych).
-- Biblioteka jest przeznaczona **wyłącznie do użytku prywatnego i edukacyjnego** przez pojedynczego użytkownika na swoim koncie.
-- **Nie używaj jej do automatycznego scrapingu na dużą skalę**, botów, monitoringu klasowego ani komercyjnie.
-- Autor nie ponosi żadnej odpowiedzialności za zablokowanie konta, utratę danych ani jakiekolwiek konsekwencje.
-- Używaj na własne ryzyko i z poszanowaniem limitów serwerów Librusa.
+## Spis treści
 
-## Instalacja
+- [Szybki start](#szybki-start)
+- [Logowanie](#logowanie)
+- [Oceny i konto](#oceny-i-konto): `client.info`
+- [Plan lekcji i terminarz](#plan-lekcji-i-terminarz): `client.calendar`
+- [Wiadomości i ogłoszenia](#wiadomości-i-ogłoszenia): `client.inbox`
+- [Nieobecności](#nieobecności): `client.absence`
+- [Zadania domowe](#zadania-domowe): `client.homework`
+- [Błędy i brak danych](#błędy-i-brak-danych)
+- [Opcje](#opcje)
+- [TypeScript](#typescript)
+- [Dla asystentów AI](#dla-asystentów-ai)
 
-```
+## Szybki start
+
+Potrzebujesz Node.js 20.18.1 lub nowszego.
+
+```sh
 npm install librus-api
 ```
 
-## Usage
+```js
+import Librus from 'librus-api'
 
-```javascript
-"use strict";
-const Librus = require("librus-api");
+const client = Librus.withCredentials('login', 'hasło')
 
-let client = new Librus();
-client.authorize("login", "pass").then(function () {
-  // Send message to User 648158
-  client.inbox.sendMessage(648158, "title", "body").then(
-    () => {
-      /** sucess */
-    },
-    () => {
-      /** fail **/
-    }
-  );
-
-  // Remove message with id 4534535
-  client.inbox.removeMessage(4534535).then(
-    () => {
-      /** sucess */
-    },
-    () => {
-      /** fail **/
-    }
-  );
-
-  // List receivers
-  client.inbox.listReceivers().then((receiversByType) => {
-    const teachers = receiversByType.nauczyciel;
-  });
-
-  // List announcements
-  client.inbox.listAnnouncements().then((data) => {});
-
-  // List all e-mails in folder(5) in page(2)
-  client.inbox.listInbox(5).then((data) => {});
-
-  // Get message with id 2133726 in folder 6
-  client.inbox.getMessage(6, 2133726).then((data) => {});
-
-  // Get attachments from message with id 181186 in folder 5
-  client.inbox.getMessage(5, 181186).then((data) => {
-    for (let f of data.files) {
-      client.inbox
-        .getFile(f.path)
-        .then((response) => response.pipe(fs.createWriteStream(f.name)));
-    }
-  });
-
-  // List all subjects
-  client.homework.listSubjects().then((data) => {});
-
-  // List subject homeworks, -1||undefined all
-  client.homework.listHomework(24374).then((list) => {});
-
-  // Download homework description
-  client.homework.getHomework(257478).then((data) => {});
-
-  // Get all absences
-  client.absence.getAbsences().then((data) => {});
-
-  // Get info about absence
-  client.absence.getAbsence(5068489).then((data) => {});
-
-  // Get timetable
-  // Each lesson: { subject, teacher, room, time, cancelled, flag, original }
-  // cancelled - lesson is struck through (e.g. flag "odwołane")
-  // flag      - Librus info label, e.g. "odwołane", "zastępstwo" (or null)
-  // original  - struck-through lesson replaced by this one (or null)
-  client.calendar.getTimetable().then((data) => {});
-
-  // Get calendar
-  client.calendar.getCalendar().then((data) => {});
-
-  // Get event
-  client.calendar.getEvent(4242342).then((data) => {});
-
-  // Get grades
-  client.info.getGrades().then((data) => {});
-
-  // Get grade
-  client.info.getGrade(23424234).then((data) => {});
-
-  // Get scoring grade
-  client.info.getPointGrade(234242234).then((data) => {});
-
-  // Get name, surname and other account info
-  client.info.getAccountInfo();
-
-  // Get lucky number
-  client.info.getLuckyNumber().then((data) => {});
-
-  // Get notifications
-  client.info.getNotifications().then((data) => {});
-});
+console.log(await client.info.getLuckyNumber()) // 17
 ```
+
+Zapisz kod w pliku `.mjs` albo ustaw `"type": "module"` w `package.json`. W CommonJS działa też `const Librus = require('librus-api')`.
+
+Wszystkie metody zwracają `Promise`. W przykładach poniżej `client` to klient utworzony jak wyżej, a dane są zmyślone i skrócone.
+
+## Logowanie
+
+`Librus.withCredentials(login, hasło)` loguje się samo przy pierwszym wywołaniu. Jeśli ma ono być szybsze, zaloguj się wcześniej:
+
+```js
+await client.authorize()
+```
+
+Możesz też podać dane dopiero przy logowaniu:
+
+```js
+const client = new Librus()
+await client.authorize('login', 'hasło')
+```
+
+Sesja nie odnawia się sama. Gdy wygaśnie, wywołaj `authorize` ponownie.
+
+## Oceny i konto
+
+### `info.getGrades()`
+
+Oceny ze wszystkich przedmiotów.
+
+```js
+await client.info.getGrades()
+```
+
+```json5
+[
+  {
+    name: 'Język polski',
+    semester: [
+      {
+        grades: [
+          {
+            id: 101,
+            info: 'Kategoria: Sprawdzian\nData: 2026-10-01 (czw.)\nNauczyciel: Kowal Jan',
+            value: '5'
+          }
+        ],
+        tempAverage: 4.5,
+        average: 4.75
+      },
+      { grades: [{ id: 104, info: '', value: 'np' }], tempAverage: NaN, average: 3.2 }
+    ],
+    tempAverage: 4.33,
+    average: 4.4
+  }
+]
+```
+
+`semester[0]` to pierwszy okres, a `semester[1]` drugi. `semester[2]` i `semester[3]` to oceny z dalszych kolumn tabeli, zależnych od szkoły, np. klasyfikacyjne. Pola `tempAverage` i `average` obok `semester` dotyczą całego roku. Brak średniej to `NaN`.
+
+### `info.getGrade(id)`
+
+Szczegóły oceny o `id` z `getGrades()`. Oceny punktowe pobiera `info.getPointGrade(id)`, a wynik ma te same pola.
+
+```js
+await client.info.getGrade(101)
+```
+
+```json5
+{
+  grade: '5',
+  category: 'Sprawdzian',
+  date: '2026-10-01 (czw.)',
+  teacher: 'Kowal Jan',
+  lesson: 'Język polski',
+  inAverage: true,
+  multiplier: '3',
+  user: 'Kowal Jan',
+  comment: 'Bardzo dobrze\nTak trzymaj'
+}
+```
+
+`inAverage` mówi, czy ocena liczy się do średniej, a `multiplier` to jej waga. Oba pola występują tylko przy niektórych ocenach.
+
+### `info.getAccountInfo()`
+
+Dane ucznia i konta.
+
+```js
+await client.info.getAccountInfo()
+```
+
+```json5
+{
+  student: { nameSurname: 'Jan Testowy', class: '7 b', index: '14', educator: 'Żółć Ewa' },
+  account: { nameSurname: 'Anna Testowa', login: '1234567r' }
+}
+```
+
+### `info.getNotifications()`
+
+Liczniki nowości z górnego menu.
+
+```js
+await client.info.getNotifications()
+```
+
+```json5
+{ grades: 3, absence: 12, inbox: 1, announcements: 0, calendar: 4, homework: 0 }
+```
+
+### `info.getLuckyNumber()`
+
+Szczęśliwy numerek albo `0`, gdy go nie ma.
+
+```js
+await client.info.getLuckyNumber()
+```
+
+```json5
+17
+```
+
+## Plan lekcji i terminarz
+
+### `calendar.getTimetable(od?, do?)`
+
+Plan lekcji na podany tydzień, od poniedziałku do niedzieli. Bez dat zwraca bieżący tydzień.
+
+```js
+await client.calendar.getTimetable('2026-01-05', '2026-01-11')
+```
+
+```json5
+{
+  hours: ['08:00 - 08:45', '08:55 - 09:40'],
+  table: {
+    Tuesday: [
+      {
+        subject: 'Fizyka',
+        teacher: 'Newton Izaak',
+        room: '7',
+        time: '08:00 - 08:45',
+        cancelled: true,
+        flag: 'odwołane',
+        original: null
+      },
+      null // wolna godzina
+    ],
+    Wednesday: [
+      {
+        subject: 'Historia',
+        teacher: 'Długosz Jan',
+        room: '3 A',
+        time: '08:00 - 08:45',
+        cancelled: false,
+        flag: 'zastępstwo, przesunięcie',
+        original: { subject: 'Chemia', teacher: 'Skłodowska Maria', room: '8', time: '08:00 - 08:45' }
+      }
+    ]
+  }
+}
+```
+
+- Dni to `Monday`, `Tuesday`, …, `Sunday`. Lekcje są w tej samej kolejności co `hours`.
+- `cancelled` oznacza lekcję przekreśloną.
+- `flag` to etykieta z Librusa albo `null`.
+- `original` to lekcja, którą zastąpiono, albo `null`.
+
+### `calendar.getCalendar(miesiąc?, rok?)`
+
+Wpisy z terminarza, pogrupowane po dniach. Dni bez wpisów są pominięte. Miesiące liczą się od 1, a domyślny jest bieżący.
+
+```js
+await client.calendar.getCalendar(2, 2026)
+```
+
+```json5
+[
+  [
+    {
+      id: 7001,
+      day: '2026-02-02',
+      info: 'Nauczyciel: Kowal Jan\nOpis: rozdział 1 & 2\nData dodania: 2026-01-01',
+      title: 'Nr lekcji: 2\nJęzyk polski, Sprawdzian\nSala: 12'
+    }
+  ],
+  [{ id: -1, day: '2026-02-13', title: 'Dzień wolny' }]
+]
+```
+
+`id: -1` oznacza wpis bez szczegółów. `info` może mieć wartość `undefined`.
+
+### `calendar.getEvent(id)`
+
+Szczegóły wpisu z terminarza. Pola, których Librus nie pokazuje, są pominięte.
+
+```js
+await client.calendar.getEvent(7001)
+```
+
+```json5
+{
+  lesson: 'Język polski', // to samo co subject
+  date: '2026-02-02',
+  lessonNumber: '2',
+  teacher: 'Kowal Jan',
+  type: 'Sprawdzian',
+  subject: 'Język polski',
+  room: '12',
+  description: 'Rozdział 1\nRozdział 2\nStrony 5-10',
+  added: '2026-01-01 10:00:00'
+}
+```
+
+Dla nieobecności nauczyciela podaj `true` jako drugi argument:
+
+```js
+await client.calendar.getEvent(7002, true)
+```
+
+```json5
+{ teacher: 'Nowak Zofia', range: '2026-02-02 - 2026-02-04', added: '2026-01-30' }
+```
+
+## Wiadomości i ogłoszenia
+
+### `inbox.listInbox(folder)`
+
+Lista wiadomości w folderze: `5` to odebrane, a `6` wysłane.
+
+```js
+await client.inbox.listInbox(5)
+```
+
+```json5
+[
+  {
+    id: 9001,
+    user: 'Kowal Jan (Nauczyciel)',
+    title: 'Wycieczka & zgoda',
+    date: '2026-01-05 12:00:00',
+    read: false
+  }
+]
+```
+
+### `inbox.getMessage(folder, id)`
+
+Treść wiadomości i lista załączników.
+
+```js
+await client.inbox.getMessage(5, 9001)
+```
+
+```json5
+{
+  title: 'Wycieczka & zgoda',
+  url: 'wiadomosci/1/5/9001',
+  id: 9001,
+  folderId: 5,
+  date: '2026-01-05 12:00:00',
+  user: 'Kowal Jan (Nauczyciel)', // pusty dla wysłanych
+  content: 'Dzień dobry,\nproszę o zgodę.',
+  html: ' Dzień dobry,<br>proszę o <b>zgodę</b>. ',
+  read: false,
+  files: [{ name: 'zgoda.pdf', path: 'wiadomosci/pobierz_zalacznik/9001/1' }]
+}
+```
+
+`content` to czysty tekst, a `html` zachowuje formatowanie.
+
+### `inbox.getFile(path)`
+
+Załącznik jako strumień do odczytu. Ścieżkę weź z `files`.
+
+```js
+import { createWriteStream } from 'node:fs'
+import { basename } from 'node:path'
+import { pipeline } from 'node:stream/promises'
+
+const message = await client.inbox.getMessage(5, 9001)
+
+for (const { name, path } of message.files)
+  await pipeline(await client.inbox.getFile(path), createWriteStream(basename(name)))
+```
+
+### `inbox.listReceivers()`
+
+Osoby, do których możesz napisać, według typu.
+
+```js
+await client.inbox.listReceivers()
+```
+
+```json5
+{
+  wychowawca: [{ id: 1001, user: 'Żółć Ewa', type: 'wychowawca' }],
+  nauczyciel: [{ id: 1002, user: 'Kowal Jan', type: 'nauczyciel' }],
+  bibliotekarz: [],
+  sekretariat: [{ id: 1004, user: 'Sekretariat', type: 'sekretariat' }],
+  admin: [{ id: 1005, user: 'Administrator', type: 'admin' }],
+  rodzic: [{ id: 1006, user: 'Testowa Anna', type: 'rodzic' }]
+}
+```
+
+Klucza `rodzic` nie ma, gdy nie udało się ustalić klasy.
+
+### `inbox.sendMessage(odbiorcy, tytuł, treść)`
+
+Wysyła wiadomość. Odbiorca to `id` z `listReceivers()` albo tablica takich `id`.
+
+```js
+await client.inbox.sendMessage([1002, 1003], 'Tytuł', 'Treść')
+```
+
+```json5
+'Wiadomość została wysłana'
+```
+
+### `inbox.removeMessage(id)`
+
+Usuwa wiadomość.
+
+```js
+await client.inbox.removeMessage(9002)
+```
+
+```json5
+'Wiadomość została usunięta'
+```
+
+### `inbox.listAnnouncements()`
+
+Ogłoszenia szkolne.
+
+```js
+await client.inbox.listAnnouncements()
+```
+
+```json5
+[{ title: 'Dzień "otwarty"', user: 'Dyrektor', date: '2026-01-02', content: 'Zapraszamy!\nOd 10.' }]
+```
+
+## Nieobecności
+
+### `absence.getAbsences()`
+
+Dni z listy frekwencji: pod kluczem `0` pierwszy okres, a pod `1` drugi. Okresu bez wpisów nie ma w wyniku.
+
+```js
+await client.absence.getAbsences()
+```
+
+```json5
+{
+  "0": [
+    {
+      date: '2025-10-05 (śr.)',
+      table: [{ type: 'u', id: 503 }],
+      info: ['0', '0', '1', '0', '0']
+    }
+  ],
+  "1": [
+    {
+      date: '2026-03-02 (pn.)',
+      table: [{ type: 'nb', id: 501 }, null, { type: 'sp', id: 502 }],
+      info: ['1', '1', '0', '0', '0']
+    }
+  ]
+}
+```
+
+`table` to kolejne lekcje, a `null` oznacza lekcję bez wpisu. `info` to pięć ostatnich kolumn tabeli z Librusa.
+
+### `absence.getAbsence(id)`
+
+Szczegóły jednego wpisu. Pole `category` nie zawsze występuje.
+
+```js
+await client.absence.getAbsence(501)
+```
+
+```json5
+{
+  type: 'nieobecność',
+  category: 'uspr.',
+  date: '2026-03-02 (pn.)',
+  subject: 'Fizyka',
+  lessonHour: '3',
+  teacher: 'Newton Izaak',
+  trip: true,
+  addedBy: 'Newton Izaak'
+}
+```
+
+## Zadania domowe
+
+### `homework.listSubjects()`
+
+Przedmioty, po których można filtrować zadania.
+
+```js
+await client.homework.listSubjects()
+```
+
+```json5
+[
+  { id: -1, name: '-- wszystkie --' },
+  { id: 24374, name: 'Matematyka' }
+]
+```
+
+### `homework.listHomework(przedmiot, od, do)`
+
+Zadania z podanego okresu. `-1` oznacza wszystkie przedmioty.
+
+```js
+await client.homework.listHomework(-1, '2026-01-01', '2026-01-31')
+```
+
+```json5
+[
+  {
+    id: 8001,
+    subject: 'Matematyka',
+    user: 'Nowak Zofia',
+    title: 'Ułamki',
+    type: 'Praca domowa',
+    from: '2026-01-10',
+    to: '2026-01-17',
+    status: 'wykonane'
+  }
+]
+```
+
+### `homework.getHomework(id)`
+
+Treść zadania.
+
+```js
+await client.homework.getHomework(8001)
+```
+
+```json5
+{
+  user: 'Nowak Zofia',
+  title: 'Ułamki',
+  type: 'Praca domowa',
+  from: '2026-01-10',
+  to: '2026-01-17',
+  content: 'Zadanie 1\nZadanie 2'
+}
+```
+
+## Błędy i brak danych
+
+| Sytuacja | Wynik |
+| --- | --- |
+| Zły login lub hasło | Błąd z `error.response.status === 403` |
+| Błąd serwera, sieci lub przekroczony czas | Błąd [axiosa](https://axios-http.com/docs/handling_errors) |
+| Szczegóły nieistniejącej oceny, wiadomości, wydarzenia lub zadania | `0` |
+| Szczegóły nieistniejącej nieobecności | Błąd `TypeError` |
+| Brak sesji lub wygasła sesja | Zwykle puste listy, `0` albo puste pola, **bez błędu** |
+
+Jeśli niespodziewanie dostajesz puste wyniki, najpierw zaloguj się ponownie.
+
+## Opcje
+
+```js
+const client = Librus.withCredentials('login', 'hasło', {
+  requestTimeout: 30000,
+})
+```
+
+| Opcja | Domyślnie | Maksimum | Znaczenie |
+| --- | --- | --- | --- |
+| `requestTimeout` | `30000` | `120000` | Limit czasu jednego żądania w ms |
+| `filePollAttempts` | `10` | `100` | Ile razy sprawdzać, czy załącznik jest gotowy |
+| `filePollDelay` | `500` | `60000` | Przerwa między sprawdzeniami w ms |
+
+Te same opcje przyjmuje `new Librus(undefined, opcje)`.
+
+## TypeScript
+
+Typy są w paczce, a typy wyników w przestrzeni nazw `Librus`, np. `Librus.Message` czy `Librus.Timetable`. Zwykły `import` w projekcie CommonJS wymaga opcji `esModuleInterop`.
+
+```ts
+import Librus from 'librus-api'
+
+function unread(messages: Librus.InboxEntry[]): Librus.InboxEntry[] {
+  return messages.filter(({ read }) => !read)
+}
+```
+
+## Dla asystentów AI
+
+Repozytorium zawiera [skill](skills/librus-api/SKILL.md), dzięki któremu asystent zna API i jego pułapki. Jest też w paczce npm, więc w Claude Code wystarczy skopiować go do projektu:
+
+```sh
+mkdir -p .claude/skills
+cp -r node_modules/librus-api/skills/librus-api .claude/skills/
+```
+
+Innym asystentom wskaż plik `node_modules/librus-api/skills/librus-api/SKILL.md`.
+
+## Rozwój
+
+Uruchamianie, testy, standardy kodu i wydawanie opisuje [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencja
 
-The MIT License (MIT)
-
-Copyright (c) 2025 Mateusz Bagiński
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+[MIT](LICENSE)

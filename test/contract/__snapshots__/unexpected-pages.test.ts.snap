@@ -1,0 +1,1290 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unexpected pages > getAbsence > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with JSON 1`] = `
+{
+  "error": "TypeError: Absence 1 not found",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with a login page 1`] = `
+{
+  "error": "TypeError: Absence 1 not found",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with a page without data 1`] = `
+{
+  "error": "TypeError: Absence 1 not found",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getAbsence > answered with an empty body 1`] = `
+{
+  "error": "TypeError: Absence 1 not found",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with JSON 1`] = `
+{
+  "result": {},
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with a login page 1`] = `
+{
+  "result": {},
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with a page without data 1`] = `
+{
+  "result": {},
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getAbsences > answered with an empty body 1`] = `
+{
+  "result": {},
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with a login page 1`] = `
+{
+  "result": {
+    "account": {
+      "login": "",
+      "nameSurname": "",
+    },
+    "student": {
+      "class": "",
+      "educator": "",
+      "index": "",
+      "nameSurname": "",
+    },
+  },
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with a page without data 1`] = `
+{
+  "result": {
+    "account": {
+      "login": "",
+      "nameSurname": "",
+    },
+    "student": {
+      "class": "",
+      "educator": "",
+      "index": "",
+      "nameSurname": "",
+    },
+  },
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getAccountInfo > answered with an empty body 1`] = `
+{
+  "result": {
+    "account": {
+      "login": "",
+      "nameSurname": "",
+    },
+    "student": {
+      "class": "",
+      "educator": "",
+      "index": "",
+      "nameSurname": "",
+    },
+  },
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getCalendar > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getEvent > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getGrade > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getGrades > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getHomework > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getLuckyNumber > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getMessage > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with JSON 1`] = `
+{
+  "result": {
+    "absence": undefined,
+    "announcements": undefined,
+    "calendar": undefined,
+    "grades": undefined,
+    "homework": undefined,
+    "inbox": undefined,
+  },
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with a login page 1`] = `
+{
+  "result": {
+    "absence": undefined,
+    "announcements": undefined,
+    "calendar": undefined,
+    "grades": undefined,
+    "homework": undefined,
+    "inbox": undefined,
+  },
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with a page without data 1`] = `
+{
+  "result": {
+    "absence": 12,
+    "announcements": 0,
+    "calendar": 4,
+    "grades": 3,
+    "homework": 0,
+    "inbox": 1,
+  },
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getNotifications > answered with an empty body 1`] = `
+{
+  "result": {
+    "absence": undefined,
+    "announcements": undefined,
+    "calendar": undefined,
+    "grades": undefined,
+    "homework": undefined,
+    "inbox": undefined,
+  },
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getPointGrade > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with JSON 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with a login page 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with a page without data 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getTeacherAbsence > answered with an empty body 1`] = `
+{
+  "result": 0,
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with JSON 1`] = `
+{
+  "result": {
+    "hours": [],
+    "table": {},
+  },
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with a login page 1`] = `
+{
+  "result": {
+    "hours": [],
+    "table": {},
+  },
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with a page without data 1`] = `
+{
+  "result": {
+    "hours": [],
+    "table": {},
+  },
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > getTimetable > answered with an empty body 1`] = `
+{
+  "result": {
+    "hours": [],
+    "table": {},
+  },
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listAnnouncements > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listHomework > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listInbox > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with JSON 1`] = `
+{
+  "result": {
+    "admin": [],
+    "bibliotekarz": [],
+    "nauczyciel": [],
+    "rodzic": [],
+    "sekretariat": [],
+    "wychowawca": [],
+  },
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with a login page 1`] = `
+{
+  "result": {
+    "admin": [],
+    "bibliotekarz": [],
+    "nauczyciel": [],
+    "rodzic": [],
+    "sekretariat": [],
+    "wychowawca": [],
+  },
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with a page without data 1`] = `
+{
+  "result": {
+    "admin": [],
+    "bibliotekarz": [],
+    "nauczyciel": [],
+    "rodzic": [],
+    "sekretariat": [],
+    "wychowawca": [],
+  },
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listReceivers > answered with an empty body 1`] = `
+{
+  "result": {
+    "admin": [],
+    "bibliotekarz": [],
+    "nauczyciel": [],
+    "rodzic": [],
+    "sekretariat": [],
+    "wychowawca": [],
+  },
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with JSON 1`] = `
+{
+  "error": "Error: CSRF token not found in page",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with a login page 1`] = `
+{
+  "error": "Error: CSRF token not found in page",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with a page without data 1`] = `
+{
+  "error": "Error: CSRF token not found in page",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listReceiversForm > answered with an empty body 1`] = `
+{
+  "error": "Error: CSRF token not found in page",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with JSON 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with a login page 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with a page without data 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > listSubjects > answered with an empty body 1`] = `
+{
+  "result": [],
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with JSON 1`] = `
+{
+  "error": "Error: Confirmation message not found",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with a login page 1`] = `
+{
+  "error": "Error: Confirmation message not found",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with a page without data 1`] = `
+{
+  "error": "Error: Confirmation message not found",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > removeMessage > answered with an empty body 1`] = `
+{
+  "error": "Error: Confirmation message not found",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with 404 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with 503 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 503",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with JSON 1`] = `
+{
+  "error": "Error: Message sending failed or no confirmation received",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with JSON null 1`] = `
+{
+  "error": "Error: cheerio.load() expects a string",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with a login page 1`] = `
+{
+  "error": "Error: Message sending failed or no confirmation received",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with a page without data 1`] = `
+{
+  "error": "Error: Message sending failed or no confirmation received",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with a redirect to the login page 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 404",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with a redirect without a location 1`] = `
+{
+  "error": "AxiosError: Request failed with status code 302",
+}
+`;
+
+exports[`unexpected pages > sendMessage > answered with an empty body 1`] = `
+{
+  "error": "Error: Message sending failed or no confirmation received",
+}
+`;
