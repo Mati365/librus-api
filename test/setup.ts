@@ -1,13 +1,10 @@
-import type LibrusClass from '../lib/api.js'
-import { createRequire } from 'node:module'
 import { afterEach, beforeEach, describe } from 'vitest'
+// What consumers get from npm: the compiled build, not the sources.
+import { Librus } from '../lib/index.js'
 import { routeLibrusTo } from './fake-librus/network.ts'
 import { credentials, FakeLibrus } from './fake-librus/server.ts'
 
-const require = createRequire(import.meta.url)
-
-/** What consumers get from npm: the compiled CommonJS build, not the sources. */
-export const Librus = require('../lib/api.js') as LibrusConstructor
+export { Librus }
 
 /** Attachment polling without the pauses. */
 export const fastPolling = { filePollDelay: 0 }
@@ -35,12 +32,8 @@ export function describeContract(name: string, defineTests: (context: Context) =
   })
 }
 
-export type LibrusConstructor = typeof LibrusClass
-
-export type Client = InstanceType<LibrusConstructor>
-
 export interface Context {
   /** Client which has already signed in. */
-  client: Client
+  client: Librus
   fake: FakeLibrus
 }

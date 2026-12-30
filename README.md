@@ -41,7 +41,7 @@ const client = Librus.withCredentials('login', 'hasło')
 console.log(await client.info.getLuckyNumber()) // 17
 ```
 
-Zapisz kod w pliku `.mjs` albo ustaw `"type": "module"` w `package.json`. W CommonJS działa też `const Librus = require('librus-api')`.
+Paczka jest modułem ESM. Zapisz kod w pliku `.mjs` albo ustaw `"type": "module"` w `package.json`. W projekcie CommonJS użyj `const { Librus } = await import('librus-api')`.
 
 Wszystkie metody zwracają `Promise`. W przykładach poniżej `client` to klient utworzony jak wyżej, a dane są zmyślone i skrócone.
 
@@ -57,6 +57,7 @@ Możesz też podać dane dopiero przy logowaniu:
 
 ```js
 const client = new Librus()
+
 await client.authorize('login', 'hasło')
 ```
 
@@ -388,8 +389,11 @@ import { pipeline } from 'node:stream/promises'
 
 const message = await client.inbox.getMessage(5, 9001)
 
-for (const { name, path } of message.files)
-  await pipeline(await client.inbox.getFile(path), createWriteStream(basename(name)))
+for (const { name, path } of message.files) {
+  const file = await client.inbox.getFile(path)
+
+  await pipeline(file, createWriteStream(basename(name)))
+}
 ```
 
 </details>
@@ -643,12 +647,12 @@ Te same opcje przyjmuje `new Librus(undefined, opcje)`.
 
 ## TypeScript
 
-Typy są w paczce, a typy wyników w przestrzeni nazw `Librus`, np. `Librus.Message` czy `Librus.Timetable`. Zwykły `import` w projekcie CommonJS wymaga opcji `esModuleInterop`.
+Typy są w paczce, a typy wyników importuje się po nazwie, np. `Message` czy `Timetable`.
 
 ```ts
-import Librus from 'librus-api'
+import type { InboxEntry } from 'librus-api'
 
-function unread(messages: Librus.InboxEntry[]): Librus.InboxEntry[] {
+function unread(messages: InboxEntry[]): InboxEntry[] {
   return messages.filter(({ read }) => !read)
 }
 ```

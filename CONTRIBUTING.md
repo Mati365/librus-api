@@ -13,14 +13,14 @@ npm run fake-librus  # fałszywy Librus pod http://localhost:4000/uczen_index (N
 
 1. **Zgodność wstecz.** Metody, ich wyniki i błędy to publiczne API. Świadoma zmiana zachowania wymaga testu i odpowiedniej wersji. Pliki wewnątrz `lib/` nie są publiczne.
 2. **Styl** wyznacza ESLint z konfiguracją [antfu](https://github.com/antfu/eslint-config) i dodatkowymi regułami: klamry są zawsze, deklaracje, bloki i `return` rozdziela pusta linia, typy są na końcu pliku, a klasy, metody i funkcje w `src/` mają JSDoc. Wyłączenie reguły wymaga komentarza z powodem.
-3. **Typy** są ścisłe: bez `any`. Asercje (`!`, `as`) tylko tam, gdzie zmiana strony Librusa ma skończyć się wyjątkiem, albo gdy TypeScript nie może czegoś wiedzieć. Typy publiczne trafiają do `types.ts` modułu i przestrzeni nazw `Librus`.
+3. **Typy** są ścisłe: bez `any`. Asercje (`!`, `as`) tylko tam, gdzie zmiana strony Librusa ma skończyć się wyjątkiem, albo gdy TypeScript nie może czegoś wiedzieć. Typy publiczne trafiają do `types.ts` modułu i są eksportowane z `src/index.ts`.
 4. **Zależności** produkcyjne to `axios`, `cheerio` i `tough-cookie`. Nowa wymaga uzasadnienia, dlaczego nie wystarczy Node.
 5. **Bezpieczeństwo:** hasło i ciasteczka wysyłamy wyłącznie przez HTTPS do hostów Librusa, a adresy pochodzące ze stron i przekierowań najpierw sprawdzamy. Haseł nie wypisujemy ani nie trzymamy w publicznych polach.
 6. **Komentarze** tłumaczą, dlaczego coś jest zrobione, a nie co robi kod. Kod i komentarze są po angielsku.
 
 ## Struktura
 
-- `src/api.ts` – klasa `Librus`, wejście do biblioteki,
+- `src/index.ts` – publiczne eksporty, a `src/librus.ts` – klasa `Librus`,
 - `src/auth` – logowanie: `AuthorizationFlow` przechodzi przez strony, a `Session` decyduje, kiedy to zrobić,
 - `src/modules` – folder na każdy moduł API (`absence`, `calendar`, `homework`, `inbox`, `info`). Trzyma wszystko, czego używa tylko ten moduł: klasę z metodami, `types.ts`, parsery i funkcje pomocnicze. Na zewnątrz wystawia `index.ts`,
 - `src/http` – klient HTTP i ciasteczka,

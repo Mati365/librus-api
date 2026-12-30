@@ -1,4 +1,4 @@
-import type Librus from '../api.js'
+import type { Librus } from '../librus.js'
 
 /** Group of API methods */
 export class Resource {

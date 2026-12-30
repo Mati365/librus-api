@@ -1,13 +1,7 @@
 import type { AxiosInstance } from 'axios'
 import type { Readable } from 'node:stream'
 import type { Cookie } from 'tough-cookie'
-import type * as absence from './modules/absence/index.js'
-import type * as calendar from './modules/calendar/index.js'
-import type * as homework from './modules/homework/index.js'
-import type * as inbox from './modules/inbox/index.js'
-import type * as info from './modules/info/index.js'
-import type { LibrusDocument, Parser, Truthy } from './types/index.js'
-import type * as types from './types/index.js'
+import type { Credentials, LibrusDocument, LibrusOptions, OrMissing, Parser, Truthy } from './types/index.js'
 import { CookieJar } from 'tough-cookie'
 import { Session } from './auth/session.js'
 import { page_url } from './config.js'
@@ -35,11 +29,11 @@ const DEFAULT_OPTIONS = {
  * const client = Librus.withCredentials('login', 'pass')
  * const grades = await client.info.getGrades()
  */
-class Librus {
+export class Librus {
   /** Cookies of the session */
   readonly cookie = new CookieJar()
   /** Request and attachment polling options */
-  readonly options: Omit<types.LibrusOptions, 'credentials'>
+  readonly options: Omit<LibrusOptions, 'credentials'>
   /** HTTP client with cookies of the session */
   caller: AxiosInstance
 
@@ -55,7 +49,7 @@ class Librus {
    * @param _cookies Ignored, kept for compatibility
    * @param options  Request, attachment polling and sign-in options
    */
-  constructor(_cookies?: unknown, options?: types.LibrusOptions | null) {
+  constructor(_cookies?: unknown, options?: LibrusOptions | null) {
     const { credentials, ...rest } = options ?? {}
 
     this.options = {
@@ -81,7 +75,7 @@ class Librus {
    * @param options Request and attachment polling options
    * @returns Client
    */
-  static withCredentials(login: string, pass: string, options: types.LibrusOptions = {}): Librus {
+  static withCredentials(login: string, pass: string, options: LibrusOptions = {}): Librus {
     return new this(undefined, {
       ...options,
       credentials: { login, pass },
@@ -103,7 +97,7 @@ class Librus {
     const hasArguments = login !== undefined || pass !== undefined
 
     return hasArguments
-      ? this.#session.authorizeAs({ login, pass } as types.Credentials)
+      ? this.#session.authorizeAs({ login, pass } as Credentials)
       : this.#session.authorize()
   }
 
@@ -189,7 +183,7 @@ class Librus {
     parser: Parser<T>,
     method?: string,
     data?: unknown,
-  ): Promise<types.OrMissing<Truthy<T>>> {
+  ): Promise<OrMissing<Truthy<T>>> {
     const [first = 0] = await this._mapper(apiFunction, cssPath, parser, method, data)
 
     return first
@@ -207,17 +201,17 @@ class Librus {
     apiFunction: string,
     cssPath: string,
     keys: readonly K[],
-  ): Promise<types.OrMissing<Record<K, string>>>
+  ): Promise<OrMissing<Record<K, string>>>
   _tableMapper<K extends string>(
     apiFunction: string,
     cssPath: string,
     keys: Readonly<Record<string, K>>,
-  ): Promise<types.OrMissing<Partial<Record<K, string>>>>
+  ): Promise<OrMissing<Partial<Record<K, string>>>>
   _tableMapper(
     apiFunction: string,
     cssPath: string,
     keys: readonly string[] | Readonly<Record<string, string>>,
-  ): Promise<types.OrMissing<Partial<Record<string, string>>>> {
+  ): Promise<OrMissing<Partial<Record<string, string>>>> {
     return this._singleMapper(apiFunction, cssPath, ($, table) =>
       isKeyList(keys)
         ? mapTableValues($(table), keys)
@@ -239,38 +233,3 @@ class Librus {
 function isKeyList(keys: readonly string[] | Readonly<Record<string, string>>): keys is readonly string[] {
   return Array.isArray(keys)
 }
-
-/** Types available as e.g. `Librus.Message` */
-// eslint-disable-next-line ts/no-namespace -- the only way to add types to `export =`
-declare namespace Librus {
-  export type AbsenceDay = absence.AbsenceDay
-  export type AbsenceDetails = absence.AbsenceDetails
-  export type Absences = absence.Absences
-  export type AccountInfo = info.AccountInfo
-  export type Announcement = inbox.Announcement
-  export type Attachment = inbox.Attachment
-  export type CalendarEntry = calendar.CalendarEntry
-  export type CalendarEvent = calendar.CalendarEvent
-  export type Credentials = types.Credentials
-  export type Grade = info.Grade
-  export type GradeDetails = info.GradeDetails
-  export type HomeworkDetails = homework.HomeworkDetails
-  export type HomeworkEntry = homework.HomeworkEntry
-  export type InboxEntry = inbox.InboxEntry
-  export type Lesson = calendar.Lesson
-  export type LibrusOptions = types.LibrusOptions
-  export type Message = inbox.Message
-  export type Notifications = info.Notifications
-  export type Receiver = inbox.Receiver
-  export type ReceiversByType = inbox.ReceiversByType
-  export type ReceiverType = inbox.ReceiverType
-  export type Semester = info.Semester
-  export type Subject = homework.Subject
-  export type SubjectGrades = info.SubjectGrades
-  export type TeacherAbsence = calendar.TeacherAbsence
-  export type Timetable = calendar.Timetable
-  export type TimetableLesson = calendar.TimetableLesson
-  export type Weekday = calendar.Weekday
-}
-
-export = Librus

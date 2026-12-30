@@ -67,4 +67,4 @@ jobs:
         run: |
           npm init --yes
           npm install ./librus-api-*.tgz
-          node -e 'const Librus = require("librus-api"); new Librus()'
+          node --input-type=module -e 'import Librus from "librus-api"; new Librus()'

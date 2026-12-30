@@ -70,4 +70,6 @@ jobs:
       # Lists everything, but fails on critical ones only: the latest cheerio has
       # high severity advisories in its dependencies without a released fix.
       - run: npm audit --omit=dev --audit-level=critical
+      # Signatures are checked for installed packages only.
+      - run: npm ci --omit=dev --ignore-scripts
       - run: npm audit signatures --omit=dev

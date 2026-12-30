@@ -1,4 +1,4 @@
-import type Librus from '../../api.js'
+import type { Librus } from '../../librus.js'
 import type { Element, LibrusDocument } from '../../types/index.js'
 import type { Receiver, ReceiversByType, ReceiverType } from './types.js'
 import { page_url } from '../../config.js'

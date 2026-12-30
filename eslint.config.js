@@ -25,7 +25,7 @@ export default antfu(
     },
   },
   {
-    files: ['**/*.{ts,mts,mjs}'],
+    files: ['**/*.{js,ts}'],
     rules: {
       'curly': ['error', 'all'],
       'antfu/curly': 'off',

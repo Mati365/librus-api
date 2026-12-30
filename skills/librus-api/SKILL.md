@@ -13,7 +13,7 @@ Unofficial Node.js client which scrapes Librus Synergia. Look up what you need i
 ## Setup
 
 ```js
-import Librus from 'librus-api' // CommonJS: const Librus = require('librus-api')
+import Librus from 'librus-api' // ESM only; types: import type { Message } from 'librus-api'
 
 const client = Librus.withCredentials(process.env.LIBRUS_LOGIN, process.env.LIBRUS_PASS)
 ```

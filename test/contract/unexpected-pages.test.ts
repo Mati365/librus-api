@@ -1,4 +1,4 @@
-import type { Client } from '../setup.ts'
+import type { Librus } from '../setup.ts'
 import { describe, expect, it } from 'vitest'
 import { layout, loginPage } from '../fake-librus/pages.ts'
 import { describeContract } from '../setup.ts'
@@ -181,6 +181,6 @@ type Reply = Parameters<import('../fake-librus/server.ts').FakeLibrus['respond']
 
 interface Scenario {
   name: string
-  call: (client: Client) => Promise<unknown>
+  call: (client: Librus) => Promise<unknown>
   route: Parameters<import('../fake-librus/server.ts').FakeLibrus['respond']>[0]
 }
